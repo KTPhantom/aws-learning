@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS Cloud Practitioner - Interactive Learning</title>
+  <meta name="description" content="Interactive learning site for AWS Cloud Practitioner covering cloud computing fundamentals, compute, storage, serverless, networking, security and compliance.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="https://a0.awsstatic.com/libra-css/images/site/fav/favicon.ico">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#home" class="nav-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS">
+      <span>Cloud <span class="highlight">Learn</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#flashcards">Flashcards</a></li>
+      <li><a href="#cheatsheet">Cheat Sheet</a></li>
+      <li><a href="#realworld">Real World</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="section-badge">☁️ AWS Cloud Practitioner</div>
+      <h1>Master <span class="gradient-text">AWS Cloud</span> Computing</h1>
+      <p>An interactive learning experience covering cloud fundamentals, compute, storage, serverless, networking, security and compliance — all in one place.</p>
+      <div class="btn-group">
+        <a href="#modules" class="btn btn-primary">Start Learning →</a>
+        <a href="#quiz" class="btn btn-secondary">Take Quiz</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="stat-number">3</div><div class="stat-label">Modules</div></div>
+        <div class="hero-stat"><div class="stat-number">25+</div><div class="stat-label">Topics</div></div>
+        <div class="hero-stat"><div class="stat-number" id="overall-progress">0%</div><div class="stat-label">Your Progress</div></div>
+        <div class="hero-stat"><div class="stat-number">20</div><div class="stat-label">Quiz Questions</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modules Overview -->
+<section class="section" id="modules">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">📚 Course Modules</div>
+      <h2>What You'll <span class="gradient-text">Learn</span></h2>
+      <p>Explore three comprehensive modules covering everything from cloud basics to advanced AWS services.</p>
+    </div>
+    <div class="modules-grid" id="modulesGrid">
+      <!-- Module 1 Card -->
+      <div class="module-card animate-on-scroll" data-module="1" onclick="showModule(1)">
+        <div class="module-icon">☁️</div>
+        <h3>Module 1</h3>
+        <h4 style="color:var(--aws-orange);margin-bottom:10px">Cloud Computing Fundamentals</h4>
+        <p>Cloud concepts, service models (SaaS, PaaS, IaaS), deployment models, and AWS Global Infrastructure.</p>
+        <div class="module-topics">
+          <span class="topic-tag">NIST Definition</span>
+          <span class="topic-tag">Service Models</span>
+          <span class="topic-tag">Regions & AZs</span>
+          <span class="topic-tag">Data Centers</span>
+        </div>
+      </div>
+      <!-- Module 2 Card -->
+      <div class="module-card animate-on-scroll" data-module="2" onclick="showModule(2)">
+        <div class="module-icon">⚡</div>
+        <h3>Module 2</h3>
+        <h4 style="color:var(--aws-orange);margin-bottom:10px">Compute, Storage, Database & Serverless</h4>
+        <p>EC2, S3, Lambda, ECS, EKS, RDS, DynamoDB, VPC, CloudWatch, API Gateway, and more.</p>
+        <div class="module-topics">
+          <span class="topic-tag">EC2</span>
+          <span class="topic-tag">S3</span>
+          <span class="topic-tag">Lambda</span>
+          <span class="topic-tag">RDS</span>
+          <span class="topic-tag">VPC</span>
+          <span class="topic-tag">+11 more</span>
+        </div>
+      </div>
+      <!-- Module 3 Card -->
+      <div class="module-card animate-on-scroll" data-module="3" onclick="showModule(3)">
+        <div class="module-icon">🔒</div>
+        <h3>Module 3</h3>
+        <h4 style="color:var(--aws-orange);margin-bottom:10px">Networking, Security & Compliance</h4>
+        <p>Direct Connect, Security, Shared Responsibility, WAF, Shield, GuardDuty, and compliance frameworks.</p>
+        <div class="module-topics">
+          <span class="topic-tag">Direct Connect</span>
+          <span class="topic-tag">WAF</span>
+          <span class="topic-tag">Shield</span>
+          <span class="topic-tag">GuardDuty</span>
+          <span class="topic-tag">+2 more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Module 1 Detail -->
+<div class="module-content" id="module1" data-module-id="1">
+  <div class="container">
+    <button class="back-btn" onclick="hideModule()">← Back to Modules</button>
+    <div class="section-header" style="text-align:left">
+      <div class="section-badge">Module 1</div>
+      <h2>Cloud Computing <span class="gradient-text">Fundamentals</span></h2>
+    </div>
+    <div class="topic-accordion" id="accordion1"></div>
+  </div>
+</div>
+
+<!-- Module 2 Detail -->
+<div class="module-content" id="module2" data-module-id="2">
+  <div class="container">
+    <button class="back-btn" onclick="hideModule()">← Back to Modules</button>
+    <div class="section-header" style="text-align:left">
+      <div class="section-badge">Module 2</div>
+      <h2>Compute, Storage & <span class="gradient-text">Serverless</span></h2>
+    </div>
+    <div class="topic-accordion" id="accordion2"></div>
+  </div>
+</div>
+
+<!-- Module 3 Detail -->
+<div class="module-content" id="module3" data-module-id="3">
+  <div class="container">
+    <button class="back-btn" onclick="hideModule()">← Back to Modules</button>
+    <div class="section-header" style="text-align:left">
+      <div class="section-badge">Module 3</div>
+      <h2>Networking, Security & <span class="gradient-text">Compliance</span></h2>
+    </div>
+    <div class="topic-accordion" id="accordion3"></div>
+  </div>
+</div>
+
+<!-- Real-Life Applications Section -->
+<section class="section" id="realworld">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">🌍 Real-World Scenarios</div>
+      <h2>AWS in <span class="gradient-text">Action</span></h2>
+      <p>See how real companies use AWS services to solve practical problems. Click any scenario to explore the full architecture.</p>
+    </div>
+    <!-- Scenario filter tabs -->
+    <div class="scenario-filters animate-on-scroll" id="scenarioFilters"></div>
+    <!-- Scenario cards grid -->
+    <div class="scenario-grid" id="scenarioGrid"></div>
+    <!-- Scenario detail modal -->
+    <div class="scenario-detail" id="scenarioDetail" style="display:none"></div>
+  </div>
+</section>
+
+<!-- Flashcards Section -->
+<section class="section" id="flashcards">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">🃏 Flashcards</div>
+      <h2>Quick <span class="gradient-text">Review</span></h2>
+      <p>Flip each card to test your knowledge. Filter by module or shuffle for a random challenge.</p>
+    </div>
+    <div class="fc-filters">
+      <button class="fc-filter-btn active" data-filter="all">All Modules</button>
+      <button class="fc-filter-btn" data-filter="1">Module 1</button>
+      <button class="fc-filter-btn" data-filter="2">Module 2</button>
+      <button class="fc-filter-btn" data-filter="3">Module 3</button>
+      <button class="fc-filter-btn" data-filter="all" onclick="renderFlashcards('all')">🔀 Shuffle</button>
+    </div>
+    <div class="flashcards-grid" id="flashcards-container"></div>
+  </div>
+</section>
+
+<!-- Cheat Sheet Section -->
+<section class="section" id="cheatsheet">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">📋 Cheat Sheet</div>
+      <h2>Service <span class="gradient-text">Comparison</span></h2>
+      <p>Side-by-side comparisons to help you quickly decide which AWS service fits your use case.</p>
+    </div>
+    <div id="cheatsheet-container"></div>
+  </div>
+</section>
+
+<!-- Quiz Section -->
+<section class="section" id="quiz">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">🧠 Practice Quiz</div>
+      <h2>Test Your <span class="gradient-text">Knowledge</span></h2>
+      <p>Challenge yourself with questions from all modules. Instant feedback and explanations included.</p>
+    </div>
+    <div class="quiz-container" id="quizContainer">
+      <!-- Quiz start screen -->
+      <div class="quiz-card" id="quizStart" style="text-align:center">
+        <h3 style="margin-bottom:12px">Ready to test yourself?</h3>
+        <p style="margin-bottom:28px">20 multiple-choice questions covering all 3 modules. See how much you've learned!</p>
+        <button class="btn btn-primary" onclick="startQuiz()">Start Quiz →</button>
+      </div>
+      <!-- Quiz active (rendered by JS) -->
+      <div id="quizActive" style="display:none"></div>
+      <!-- Quiz results (rendered by JS) -->
+      <div id="quizResults" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>Built for learning AWS Cloud Practitioner concepts</p>
+    <div class="footer-links">
+      <a href="https://aws.amazon.com" target="_blank">AWS Official</a>
+      <a href="https://docs.aws.amazon.com" target="_blank">AWS Docs</a>
+      <a href="#home">Back to Top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="diagrams.js"></script>
+<script src="features.js"></script>
+</body>
+</html>
